@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Para Camila Olivia - 25 Anos de Luz e Coragem</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Georgia', serif;
+      background-color: #fff9f5;
+      color: #333;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    .container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .pagina {
+      background: #fff;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      min-height: 320px;
+      font-size: 1.2rem;
+      line-height: 1.6;
+      overflow-y: auto;
+      margin-bottom: 20px;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+    h1, h2 {
+      font-weight: 700;
+      margin-bottom: 15px;
+      color: #c94f4f;
+    }
+    h1 {
+      font-size: 2rem;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    h2 {
+      font-size: 1.4rem;
+      border-bottom: 2px solid #c94f4f;
+      padding-bottom: 5px;
+    }
+    .botoes {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    button {
+      flex: 1;
+      padding: 14px 10px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 10px;
+      background-color: #c94f4f;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.25s ease;
+    }
+    button:hover:not(:disabled) {
+      background-color: #a23c3c;
+    }
+    button:disabled {
+      background-color: #e1bebe;
+      cursor: default;
+    }
+    #carrossel-fotos img {
+      max-width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      margin-bottom: 10px;
+      max-height: 300px;
+      object-fit: cover;
+    }
+    #legenda-foto {
+      font-style: italic;
+      color: #666;
+      margin-bottom: 5px;
+    }
+    @media (max-width: 600px) {
+      .pagina {
+        font-size: 1rem;
+        padding: 20px;
+        min-height: 280px;
+      }
+      button {
+        font-size: 1rem;
+        padding: 12px 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="pagina" class="pagina"></div>
+    <div class="botoes">
+      <button id="btnAnterior" onclick="paginaAnterior()">⟵ Anterior</button>
+      <button id="btnProxima" onclick="proximaPagina()">Próxima ⟶</button>
+    </div>
+  </div>
+
+  <script>
+    const paginas = [
+      `<h1>Para Camila Olivia</h1><h2>25 Anos de Luz e Coragem</h2>
+      <p>Este é o começo de uma história feita para você, uma celebração da sua vida, da sua força e da sua luz que brilha mesmo nos dias nublados.</p>`,
+
+      `<h2>Introdução</h2>
+      <p>Eu nunca imaginei que um simples comentário em um story no Instagram pudesse ser o começo de algo tão importante.</p>
+      <p>Você, ali, comendo no computador, tão natural, tão você, chamou minha atenção de um jeito que eu nem sabia explicar direito.</p>
+      <p>Naquele momento, eu era só mais uma espectadora silenciosa da sua vida online, mas algo mudou.</p>
+      <p>Algo dentro de mim percebeu que havia algo raro ali  uma força silenciosa, uma luz que nem sempre você mesma percebe, mas que está sempre presente.</p>
+      <p>Eu, que sempre fui fria, contido, com medo de me abrir, me vi querendo me aproximar.</p>
+      <p>E foi assim que, sem saber, você entrou na minha vida.</p>
+      <p>Não com uma explosão, mas com um fogo constante, que aos poucos foi me descongelando, me mostrando que amor não precisa ser barulho.</p>
+      <p>Pode ser calma, pode ser cuidado, pode ser simplesmente estar.</p>
+      <p>Esse livro é pra você, Camila.</p>
+      <p>Pra você que faz 25 anos e merece mais do que palavras  merece sentimento, merece verdade, merece ser vista em toda sua complexidade e beleza.</p>
+      <p>Aqui está o que eu sinto, tentando colocar em palavras o que talvez eu nunca tenha conseguido dizer direito.</p>`,
+
+      `<h2>Camila, o fogo que mudou tudo</h2>
+      <p>No começo, eu só via uma garota como tantas outras mas você não é só uma garota qualquer.</p>
+      <p>Você é fogo.</p>
+      <p>Fogo que não pede licença para entrar, que não aceita ser apagado, que arde mesmo quando o mundo tenta sufocar.</p>
+      <p>Você é aquela chama intensa, que ilumina tudo à sua volta e que mesmo cansada, nunca perde a força.</p>
+      <p>E eu, que sempre fui água, fluida e reservada, me vi diante de um calor novo, desconhecido e assustador  mas também impossível de ignorar.</p>
+      <p>Você já passou por tanta coisa, já sofreu silenciosamente, já se acostumou a pouco  a migalhas que ninguém merece.</p>
+      <p>Mas aí está você, inteira, forte, mostrando que pode ser muito mais do que o que o mundo espera.</p>
+      <p>E esse fogo, Camila, não é só uma metáfora.</p>
+      <p>É a sua coragem. É o seu jeito de existir.</p>
+      <p>É tudo aquilo que me fez querer ficar e tentar ser melhor, mesmo sem saber como amar direito.</p>`,
+
+      `<h2>Eu, fria, aprendendo a amar</h2>
+      <p>Eu sou feita de silêncio, de controle, de barreiras.</p>
+      <p>Cresci achando que sentir demais era fraqueza, que demonstrar afeto era abrir espaço para me ferirem.</p>
+      <p>Me tornei fria por proteção, não por escolha.</p>
+      <p>Me tornei água: calmo por fora, mas sempre prestes a afogar o que não sei como mostrar.</p>
+      <p>E aí você chegou.</p>
+      <p>Chegou com essa alma quente, com esse jeito direto, intenso, corajoso.</p>
+      <p>Você não se esconde.</p>
+      <p>Não nega o que sente.</p>
+      <p>Você se entrega mesmo quando o mundo manda você se fechar.</p>
+      <p>E eu, tão acostumado a medir tudo, a guardar tudo, simplesmente não sabia como lidar com alguém assim.</p>`,
+
+      `<h2>Você merece o mundo</h2>
+      <p>Você, acostumada com pouco.</p>
+      <p>Com migalhas de atenção.</p>
+      <p>Com amores pela metade.</p>
+      <p>Com silêncios que doem mais do que gritos.</p>
+      <p>Com promessas que nunca viraram presença.</p>
+      <p>Você, com esse coração que já foi negado tantas vezes, ainda acreditando no bem.</p>
+      <p>Você merece mais.</p>
+      <p>Merece cuidado, verdade, paz.</p>
+      <p>Merece alguém que te escolha mesmo nos dias em que você se sente impossível de amar.</p>`,
+
+      `<h2>O que eu sinto, mesmo com medo</h2>
+      <p>Eu não vou te prometer perfeição, porque isso eu não tenho.</p>
+      <p>Mas eu posso prometer tentar.</p>
+      <p>Tentar ser melhor a cada dia.</p>
+      <p>Tentar te ouvir mais, fugir menos, segurar sua mão com mais firmeza.</p>
+      <p>Tentar não fugir quando a coisa ficar séria, ou quando você chorar no meio da madrugada dizendo que está tudo bem, mesmo quando não está.</p>
+      <p>Eu quero aprender a te amar do jeito que você precisa, não só do jeito que eu sei.</p>
+      <p>Quero ser alguém que você possa olhar e pensar: aqui eu posso descansar.</p>`,
+
+      `<h2>Promessa para o futuro</h2>
+      <p>Você já lutou demais.</p>
+      <p>Já aguentou demais.</p>
+      <p>Já se calou demais.</p>
+      <p>Agora é hora de ser cuidada.</p>
+      <p>E mesmo com as minhas limitações, eu quero ser esse cuidado pra você.</p>
+      <p>Você me salvou de mim.</p>
+      <p>E eu só espero que, mesmo sendo água, eu saiba amar seu fogo.</p>`,
+
+      `<h2>Você é fogo e luz</h2>
+      <p>Não pra apagá-lo, mas pra proteger, para manter aceso.</p>
+      <p>Porque você, mesmo tendo se acostumado com pouco, merece tudo.</p>
+      <p>Merece um amor inteiro, mesmo que construído aos poucos.</p>
+      <p>E se você deixar, eu vou ficar.</p>`,
+
+      `<h2>Mensagem final</h2>
+      <p>Amar você é aprender a ser inteira mesmo com medo.</p>
+      <p>É descobrir que a chama mais bonita que já vi está dentro de você.</p>
+      <p>Quero passar a vida inteira aquecido por ela.</p>
+      <p>Esse é só o começo do que ainda quero viver  e escrever  com você.</p>`,
+
+      `<h2>Fim (por enquanto)</h2>
+      <p>Obrigado por ser quem você é.</p>
+      <p>Por ser fogo, por ser luz, por ser Camila.</p>
+      <p>Feliz 25 anos, minha Princesa.</p>`,
+
+      // Página nova: Carrossel de fotos
+      `<h2>28.07.2025 ❤️</h2>
+      <div id="carrossel-fotos">
+        <img id="foto-atual" src="" alt="Foto da Camila" />
+        <p id="legenda-foto"></p>
+      </div>`
+    ];
+
+    const fotos = [
+      { src: "1.jpg", legenda: "happy birthday" },
+   
+    ];
+
+    let paginaAtual = 0;
+    let fotoAtual = 0;
+
+    function mostrarFoto(indice) {
+      const img = document.getElementById("foto-atual");
+      const legenda = document.getElementById("legenda-foto");
+      if(img && legenda) {
+        img.src = fotos[indice].src;
+        legenda.textContent = fotos[indice].legenda;
+      }
+    }
+
+    function mostrarPagina() {
+      const paginaDiv = document.getElementById('pagina');
+      paginaDiv.innerHTML = paginas[paginaAtual];
+      document.getElementById('btnAnterior').disabled = paginaAtual === 0;
+      document.getElementById('btnProxima').disabled = paginaAtual === paginas.length - 1;
+
+      // Se estiver na página das fotos, mostra a foto atual
+      if(paginaAtual === paginas.length - 1) {
+        fotoAtual = 0;
+        mostrarFoto(fotoAtual);
+      }
+    }
+
+    function proximaPagina() {
+      if(paginaAtual === paginas.length - 1) {
+        // Navegar fotos
+        if(fotoAtual < fotos.length - 1) {
+          fotoAtual++;
+          mostrarFoto(fotoAtual);
+        }
+      } else if(paginaAtual < paginas.length - 1) {
+        paginaAtual++;
+        mostrarPagina();
+      }
+    }
+
+    function paginaAnterior() {
+      if(paginaAtual === paginas.length - 1) {
+        // Navegar fotos para trás
+        if(fotoAtual > 0) {
+          fotoAtual--;
+          mostrarFoto(fotoAtual);
+        }
+      } else if(paginaAtual > 0) {
+        paginaAtual--;
+        mostrarPagina();
+      }
+    }
+
+    // Mostrar página inicial
+    mostrarPagina();
+  </script>
+</body>
+</html>
